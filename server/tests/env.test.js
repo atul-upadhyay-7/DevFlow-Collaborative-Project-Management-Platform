@@ -138,6 +138,17 @@ test('validateEnv enforces stricter requirements in production', () => {
       }),
     /CLIENT_URL: is required in production/
   );
+
+  assert.throws(
+    () =>
+      validateEnv({
+        NODE_ENV: 'production',
+        CLIENT_URL: 'http://[::1]:5173',
+        DATABASE_URL: VALID_DB_URL,
+        JWT_SECRET: VALID_SECRET,
+      }),
+    /CLIENT_URL: must not point to localhost or a loopback address in production/
+  );
 });
 
 test('validateEnv never prints secret values in thrown errors', () => {
